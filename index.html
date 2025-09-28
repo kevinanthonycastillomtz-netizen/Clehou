@@ -1,0 +1,736 @@
+<html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Catálogo CLEHOU - Presentación</title>
+    <style>
+        body {
+            box-sizing: border-box;
+            margin: 0;
+            padding: 0;
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            background: #f8f9fa;
+            color: #333;
+        }
+
+        .presentation-container {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 20px;
+        }
+
+        .slide {
+            background: white;
+            width: 100%;
+            min-height: 800px;
+            margin-bottom: 40px;
+            border-radius: 15px;
+            box-shadow: 0 10px 30px rgba(0,0,0,0.1);
+            padding: 40px;
+            page-break-after: always;
+            position: relative;
+        }
+
+        /* PORTADA */
+        .cover-slide {
+            background: linear-gradient(135deg, #2c5aa0 0%, #4a7bc8 100%);
+            color: white;
+            text-align: center;
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            align-items: center;
+        }
+
+        .logo-main {
+            font-size: 5rem;
+            font-weight: bold;
+            margin-bottom: 20px;
+            text-shadow: 3px 3px 6px rgba(0,0,0,0.3);
+        }
+
+        .tagline-main {
+            font-size: 2rem;
+            margin-bottom: 30px;
+            color: #ffd700;
+            font-style: italic;
+        }
+
+        .cover-description {
+            font-size: 1.3rem;
+            margin-bottom: 40px;
+            max-width: 600px;
+            line-height: 1.6;
+        }
+
+        .contact-preview {
+            background: rgba(255,255,255,0.1);
+            padding: 20px;
+            border-radius: 10px;
+            margin-top: 40px;
+        }
+
+        /* ÍNDICE */
+        .index-slide h1 {
+            color: #2c5aa0;
+            font-size: 3rem;
+            text-align: center;
+            margin-bottom: 50px;
+            border-bottom: 3px solid #ffd700;
+            padding-bottom: 20px;
+        }
+
+        .index-grid {
+            display: grid;
+            grid-template-columns: repeat(2, 1fr);
+            gap: 30px;
+            margin-top: 40px;
+        }
+
+        .index-item {
+            background: linear-gradient(135deg, #f8f9fa 0%, #e9ecef 100%);
+            padding: 30px;
+            border-radius: 15px;
+            border-left: 5px solid #ffd700;
+            transition: transform 0.3s ease;
+        }
+
+        .index-item:hover {
+            transform: translateY(-5px);
+        }
+
+        .index-number {
+            font-size: 2rem;
+            font-weight: bold;
+            color: #2c5aa0;
+            margin-bottom: 10px;
+        }
+
+        .index-title {
+            font-size: 1.5rem;
+            font-weight: bold;
+            color: #2c5aa0;
+            margin-bottom: 10px;
+        }
+
+        .index-description {
+            color: #666;
+            line-height: 1.5;
+        }
+
+        /* PÁGINAS DE CATEGORÍAS */
+        .category-slide h1 {
+            color: #2c5aa0;
+            font-size: 3rem;
+            text-align: center;
+            margin-bottom: 20px;
+        }
+
+        .category-subtitle {
+            text-align: center;
+            font-size: 1.3rem;
+            color: #666;
+            margin-bottom: 40px;
+            font-style: italic;
+        }
+
+        .products-presentation-grid {
+            display: grid;
+            grid-template-columns: repeat(2, 1fr);
+            gap: 25px;
+        }
+
+        .product-presentation-card {
+            background: linear-gradient(135deg, #f8f9fa 0%, #ffffff 100%);
+            border-radius: 12px;
+            padding: 25px;
+            border-left: 4px solid #ffd700;
+            box-shadow: 0 5px 15px rgba(0,0,0,0.08);
+        }
+
+        .product-presentation-name {
+            font-size: 1.3rem;
+            font-weight: bold;
+            color: #2c5aa0;
+            margin-bottom: 10px;
+        }
+
+        .product-presentation-price {
+            font-size: 1.2rem;
+            font-weight: bold;
+            color: #28a745;
+            margin-bottom: 8px;
+        }
+
+        .product-presentation-availability {
+            display: inline-block;
+            padding: 4px 10px;
+            border-radius: 15px;
+            font-size: 0.8rem;
+            font-weight: 600;
+            margin-bottom: 12px;
+        }
+
+        .immediate {
+            background: #d4edda;
+            color: #155724;
+        }
+
+        .on-order {
+            background: #fff3cd;
+            color: #856404;
+        }
+
+        .product-presentation-description {
+            color: #666;
+            font-size: 0.95rem;
+            line-height: 1.4;
+            margin-bottom: 10px;
+        }
+
+        .product-presentation-uses {
+            background: #f1f3f4;
+            padding: 8px;
+            border-radius: 6px;
+            font-size: 0.9rem;
+            margin-bottom: 8px;
+        }
+
+        .product-presentation-aroma {
+            color: #6f42c1;
+            font-style: italic;
+            font-size: 0.9rem;
+        }
+
+        /* PÁGINA DE CONTACTO */
+        .contact-slide {
+            background: linear-gradient(135deg, #2c5aa0 0%, #4a7bc8 100%);
+            color: white;
+            text-align: center;
+        }
+
+        .contact-slide h1 {
+            color: #ffd700;
+            font-size: 3rem;
+            margin-bottom: 30px;
+        }
+
+        .contact-main-info {
+            background: rgba(255,255,255,0.1);
+            padding: 30px;
+            border-radius: 15px;
+            margin: 30px 0;
+        }
+
+        .contact-item {
+            font-size: 1.3rem;
+            margin: 15px 0;
+            padding: 10px;
+        }
+
+        .whatsapp-number {
+            font-size: 2rem;
+            font-weight: bold;
+            color: #ffd700;
+            margin: 20px 0;
+        }
+
+        .steps-container {
+            background: rgba(255,255,255,0.1);
+            padding: 25px;
+            border-radius: 15px;
+            margin: 30px 0;
+        }
+
+        .step-item {
+            font-size: 1.1rem;
+            margin: 12px 0;
+            text-align: left;
+            padding-left: 20px;
+        }
+
+        /* NAVEGACIÓN */
+        .navigation {
+            position: fixed;
+            bottom: 20px;
+            right: 20px;
+            display: flex;
+            gap: 10px;
+            z-index: 1000;
+        }
+
+        .nav-btn {
+            background: #2c5aa0;
+            color: white;
+            border: none;
+            padding: 12px 20px;
+            border-radius: 25px;
+            cursor: pointer;
+            font-weight: 600;
+            transition: all 0.3s ease;
+        }
+
+        .nav-btn:hover {
+            background: #1e3d6f;
+            transform: translateY(-2px);
+        }
+
+        .nav-btn:disabled {
+            background: #ccc;
+            cursor: not-allowed;
+            transform: none;
+        }
+
+        .slide-counter {
+            position: absolute;
+            top: 20px;
+            right: 20px;
+            background: rgba(44, 90, 160, 0.8);
+            color: white;
+            padding: 8px 15px;
+            border-radius: 20px;
+            font-weight: 600;
+        }
+
+        @media print {
+            .navigation { display: none; }
+            .slide { page-break-after: always; }
+        }
+
+        @media (max-width: 768px) {
+            .slide { padding: 20px; min-height: 600px; }
+            .logo-main { font-size: 3rem; }
+            .tagline-main { font-size: 1.5rem; }
+            .products-presentation-grid { grid-template-columns: 1fr; }
+            .index-grid { grid-template-columns: 1fr; }
+        }
+    </style>
+</head>
+<body>
+    <div class="presentation-container">
+        
+        <!-- SLIDE 1: PORTADA -->
+        <div class="slide cover-slide" id="slide-1">
+            <div class="slide-counter">1 / 9</div>
+            <div class="logo-main">CLEHOU</div>
+            <div class="tagline-main">"LIMPIEZA EN CADA RINCÓN"</div>
+            <div class="cover-description">
+                Catálogo Digital de Productos de Limpieza 2025<br>
+                Más de 40 productos especializados para el hogar, oficina y automóvil
+            </div>
+            <div class="contact-preview">
+                <div style="font-size: 1.2rem; margin-bottom: 10px;">📱 WhatsApp: 4493591690</div>
+                <div>📍 Villa Juárez 206 B, Villas de San Felipe</div>
+                <div>San Francisco de los Romo, Aguascalientes</div>
+            </div>
+        </div>
+
+        <!-- SLIDE 2: ÍNDICE -->
+        <div class="slide" id="slide-2" style="display: none;">
+            <div class="slide-counter">2 / 9</div>
+            <h1>📋 ÍNDICE DE PRODUCTOS</h1>
+            <div class="index-grid">
+                <div class="index-item">
+                    <div class="index-number">01</div>
+                    <div class="index-title">👕 Cuidado de la Ropa</div>
+                    <div class="index-description">Suavizantes, detergentes y productos especializados para el cuidado de tus prendas</div>
+                </div>
+                <div class="index-item">
+                    <div class="index-number">02</div>
+                    <div class="index-title">🏠 Limpieza de Pisos</div>
+                    <div class="index-description">Limpiadores aromáticos y desinfectantes para todo tipo de superficies</div>
+                </div>
+                <div class="index-item">
+                    <div class="index-number">03</div>
+                    <div class="index-title">🍽️ Cocina Impecable</div>
+                    <div class="index-description">Jabones lavatrastes y desengrasantes de alta potencia</div>
+                </div>
+                <div class="index-item">
+                    <div class="index-number">04</div>
+                    <div class="index-title">🚿 Baños y Superficies</div>
+                    <div class="index-description">Productos especializados para desinfección y limpieza profunda</div>
+                </div>
+                <div class="index-item">
+                    <div class="index-number">05</div>
+                    <div class="index-title">🌸 Desinfección y Aromas</div>
+                    <div class="index-description">Desinfectantes y aromatizantes para ambientes frescos y protegidos</div>
+                </div>
+                <div class="index-item">
+                    <div class="index-number">06</div>
+                    <div class="index-title">🚗 Cuidado Automotriz</div>
+                    <div class="index-description">Productos especializados para el cuidado interior y exterior de vehículos</div>
+                </div>
+            </div>
+        </div>
+
+        <!-- SLIDE 3: CUIDADO DE LA ROPA -->
+        <div class="slide" id="slide-3" style="display: none;">
+            <div class="slide-counter">3 / 9</div>
+            <h1>👕 CUIDADO DE LA ROPA</h1>
+            <div class="category-subtitle">Ropa siempre fresca, suave y como nueva</div>
+            <div class="products-presentation-grid">
+                <div class="product-presentation-card">
+                    <div class="product-presentation-name">BABY BLUE</div>
+                    <div class="product-presentation-price">$21.00 / Litro</div>
+                    <div class="product-presentation-availability immediate">✅ Entrega Inmediata</div>
+                    <div class="product-presentation-description">Suavizante de telas con fórmula avanzada que deja tu ropa increíblemente suave.</div>
+                    <div class="product-presentation-uses"><strong>Usos:</strong> Todo tipo de prendas, toallas y sábanas</div>
+                    <div class="product-presentation-aroma">🌸 Aroma: Fresco y tierno, con notas de talco de bebé</div>
+                </div>
+                <div class="product-presentation-card">
+                    <div class="product-presentation-name">ZOTE LÍQUIDO</div>
+                    <div class="product-presentation-price">$22.00 / Litro</div>
+                    <div class="product-presentation-availability immediate">✅ Entrega Inmediata</div>
+                    <div class="product-presentation-description">Versión líquida del jabón tradicional mexicano, perfecto para desmanchar.</div>
+                    <div class="product-presentation-uses"><strong>Usos:</strong> Prelavado de manchas, ropa de bebé</div>
+                    <div class="product-presentation-aroma">🧼 Aroma: Limpio y característico del jabón Zote</div>
+                </div>
+                <div class="product-presentation-card">
+                    <div class="product-presentation-name">MÁS COLOR</div>
+                    <div class="product-presentation-price">Precio a consultar</div>
+                    <div class="product-presentation-availability on-order">📋 Sobre Pedido</div>
+                    <div class="product-presentation-description">Detergente especializado para proteger y reavivar los colores de tus prendas.</div>
+                    <div class="product-presentation-uses"><strong>Usos:</strong> Ropa de color, prendas de algodón y sintéticas</div>
+                    <div class="product-presentation-aroma">🌺 Aroma: Floral y fresco</div>
+                </div>
+                <div class="product-presentation-card">
+                    <div class="product-presentation-name">MÁS NEGRO (PLUS NEGRO)</div>
+                    <div class="product-presentation-price">Precio a consultar</div>
+                    <div class="product-presentation-availability on-order">📋 Sobre Pedido</div>
+                    <div class="product-presentation-description">Cuida tus prendas oscuras manteniendo la intensidad de los colores negros.</div>
+                    <div class="product-presentation-uses"><strong>Usos:</strong> Jeans, ropa negra y de colores oscuros</div>
+                    <div class="product-presentation-aroma">🖤 Aroma: Intenso y agradable</div>
+                </div>
+                <div class="product-presentation-card">
+                    <div class="product-presentation-name">ARIEL</div>
+                    <div class="product-presentation-price">Precio a consultar</div>
+                    <div class="product-presentation-availability on-order">📋 Sobre Pedido</div>
+                    <div class="product-presentation-description">La poderosa fórmula de Ariel a granel. Excelente para remover manchas.</div>
+                    <div class="product-presentation-uses"><strong>Usos:</strong> Ropa blanca, manteles y prendas de trabajo</div>
+                    <div class="product-presentation-aroma">✨ Aroma: Limpieza profunda y clásica</div>
+                </div>
+                <div class="product-presentation-card">
+                    <div class="product-presentation-name">VANISH & SUAVIZANTES VARIOS</div>
+                    <div class="product-presentation-price">Precio a consultar</div>
+                    <div class="product-presentation-availability on-order">📋 Sobre Pedido</div>
+                    <div class="product-presentation-description">Quitamanchas potente y variedad de suavizantes con aromas duraderos.</div>
+                    <div class="product-presentation-uses"><strong>Aromas:</strong> Primavera, Flor de Luna, Baby, Downy</div>
+                    <div class="product-presentation-aroma">🌸 Aroma: Variedad de fragancias disponibles</div>
+                </div>
+            </div>
+        </div>
+
+        <!-- SLIDE 4: LIMPIEZA DE PISOS -->
+        <div class="slide" id="slide-4" style="display: none;">
+            <div class="slide-counter">4 / 9</div>
+            <h1>🏠 LIMPIEZA DE PISOS</h1>
+            <div class="category-subtitle">Pisos brillantes y aromáticos</div>
+            <div class="products-presentation-grid">
+                <div class="product-presentation-card">
+                    <div class="product-presentation-name">LAVANDA</div>
+                    <div class="product-presentation-price">$10.00 / Litro</div>
+                    <div class="product-presentation-availability immediate">✅ Entrega Inmediata</div>
+                    <div class="product-presentation-description">Limpiador multiusos con relajante aroma a lavanda. Limpia, desinfecta y perfuma.</div>
+                    <div class="product-presentation-uses"><strong>Usos:</strong> Pisos de cerámica, mosaico y linóleo</div>
+                    <div class="product-presentation-aroma">💜 Aroma: Relajante y floral a lavanda</div>
+                </div>
+                <div class="product-presentation-card">
+                    <div class="product-presentation-name">PINE SOL ORIGINAL</div>
+                    <div class="product-presentation-price">$25.00 / Litro</div>
+                    <div class="product-presentation-availability immediate">✅ Entrega Inmediata</div>
+                    <div class="product-presentation-description">Clásico limpiador desinfectante que elimina el 99.9% de gérmenes y bacterias.</div>
+                    <div class="product-presentation-uses"><strong>Usos:</strong> Pisos, baños, cocinas y áreas de alto tráfico</div>
+                    <div class="product-presentation-aroma">🌲 Aroma: Pino fresco y limpio</div>
+                </div>
+                <div class="product-presentation-card">
+                    <div class="product-presentation-name">FABULOSO MORADO</div>
+                    <div class="product-presentation-price">$20.00 / Litro</div>
+                    <div class="product-presentation-availability on-order">📋 Sobre Pedido</div>
+                    <div class="product-presentation-description">Limpiador multiusos con fragancia intensa que perfuma tu hogar por horas.</div>
+                    <div class="product-presentation-uses"><strong>Usos:</strong> Pisos, paredes, muebles y superficies lavables</div>
+                    <div class="product-presentation-aroma">💜 Aroma: Lavanda intensa y envolvente</div>
+                </div>
+                <div class="product-presentation-card">
+                    <div class="product-presentation-name">LIMA-LIMÓN</div>
+                    <div class="product-presentation-price">Precio a consultar</div>
+                    <div class="product-presentation-availability on-order">📋 Sobre Pedido</div>
+                    <div class="product-presentation-description">Limpiador cítrico que corta la grasa ligera y deja un brillo excepcional.</div>
+                    <div class="product-presentation-uses"><strong>Usos:</strong> Cocinas, patios y áreas de alto tráfico</div>
+                    <div class="product-presentation-aroma">🍋 Aroma: Cítrico y vibrante</div>
+                </div>
+                <div class="product-presentation-card">
+                    <div class="product-presentation-name">FLORAL</div>
+                    <div class="product-presentation-price">Precio a consultar</div>
+                    <div class="product-presentation-availability on-order">📋 Sobre Pedido</div>
+                    <div class="product-presentation-description">Clásico aroma a flores recién cortadas que perfuma tu hogar por horas.</div>
+                    <div class="product-presentation-uses"><strong>Usos:</strong> Habitaciones, salas y espacios para perfumar</div>
+                    <div class="product-presentation-aroma">🌸 Aroma: Bouquet floral</div>
+                </div>
+                <div class="product-presentation-card">
+                    <div class="product-presentation-name">BOSQUE & MANZANA CANELA</div>
+                    <div class="product-presentation-price">Precio a consultar</div>
+                    <div class="product-presentation-availability on-order">📋 Sobre Pedido</div>
+                    <div class="product-presentation-description">Frescura natural y aroma cálido y acogedor para crear ambiente hogareño.</div>
+                    <div class="product-presentation-uses"><strong>Usos:</strong> Baños, terrazas, salas y comedores</div>
+                    <div class="product-presentation-aroma">🌲🍎 Aroma: Fresco amaderado y dulce especiado</div>
+                </div>
+            </div>
+        </div>
+
+        <!-- SLIDE 5: COCINA IMPECABLE -->
+        <div class="slide" id="slide-5" style="display: none;">
+            <div class="slide-counter">5 / 9</div>
+            <h1>🍽️ COCINA IMPECABLE</h1>
+            <div class="category-subtitle">Trastes brillantes y cocinas impecables</div>
+            <div class="products-presentation-grid">
+                <div class="product-presentation-card">
+                    <div class="product-presentation-name">SALVO PLUS (Jabón Lemon)</div>
+                    <div class="product-presentation-price">$22.00 / Litro</div>
+                    <div class="product-presentation-availability immediate">✅ Entrega Inmediata</div>
+                    <div class="product-presentation-description">Potente jabón líquido lavatrastes con alto poder desengrasante y suave con las manos.</div>
+                    <div class="product-presentation-uses"><strong>Usos:</strong> Platos, vasos, sartenes y ollas</div>
+                    <div class="product-presentation-aroma">🍋 Aroma: Fresco a limón</div>
+                </div>
+                <div class="product-presentation-card">
+                    <div class="product-presentation-name">DESENGRASANTE UNIVERSAL</div>
+                    <div class="product-presentation-price">Precio a consultar</div>
+                    <div class="product-presentation-availability on-order">📋 Sobre Pedido</div>
+                    <div class="product-presentation-description">Solución definitiva contra la grasa pegada. Disuelve cochambre y aceite sin esfuerzo.</div>
+                    <div class="product-presentation-uses"><strong>Usos:</strong> Estufas, campanas, paredes de cocina, parrillas</div>
+                    <div class="product-presentation-aroma">🔧 Aroma: Industrial ligero</div>
+                </div>
+                <div class="product-presentation-card">
+                    <div class="product-presentation-name">DESENGRASANTE INDUSTRIAL</div>
+                    <div class="product-presentation-price">Precio a consultar</div>
+                    <div class="product-presentation-availability on-order">📋 Sobre Pedido</div>
+                    <div class="product-presentation-description">Desengrasante de extra potencia para los trabajos más pesados y exigentes.</div>
+                    <div class="product-presentation-uses"><strong>Usos:</strong> Talleres mecánicos, cocinas industriales, motores</div>
+                    <div class="product-presentation-aroma">💪 Aroma: Fuerte</div>
+                </div>
+                <div class="product-presentation-card">
+                    <div class="product-presentation-name">AJAX TRIPLE ACCIÓN</div>
+                    <div class="product-presentation-price">Precio a consultar</div>
+                    <div class="product-presentation-availability on-order">📋 Sobre Pedido</div>
+                    <div class="product-presentation-description">Limpiador en polvo abrasivo que remueve manchas difíciles y deja superficies brillantes.</div>
+                    <div class="product-presentation-uses"><strong>Usos:</strong> Fregaderos, tinas, azulejos con abrasión suave</div>
+                    <div class="product-presentation-aroma">🌊 Aroma: Fresco oceánico</div>
+                </div>
+            </div>
+        </div>
+
+        <!-- SLIDE 6: BAÑOS Y SUPERFICIES -->
+        <div class="slide" id="slide-6" style="display: none;">
+            <div class="slide-counter">6 / 9</div>
+            <h1>🚿 BAÑOS Y SUPERFICIES</h1>
+            <div class="category-subtitle">Baños impecables y desinfectados</div>
+            <div class="products-presentation-grid">
+                <div class="product-presentation-card">
+                    <div class="product-presentation-name">CLORO</div>
+                    <div class="product-presentation-price">$8.00 / Litro</div>
+                    <div class="product-presentation-availability immediate">✅ Entrega Inmediata</div>
+                    <div class="product-presentation-description">Hipoclorito de sodio de alta concentración. Desinfecta, blanquea y desodoriza eficazmente.</div>
+                    <div class="product-presentation-uses"><strong>Usos:</strong> Desinfección de baños, pisos, blanqueo de ropa</div>
+                    <div class="product-presentation-aroma">🧪 Aroma: Característico a cloro</div>
+                </div>
+                <div class="product-presentation-card">
+                    <div class="product-presentation-name">POOL (Limpiador de superficies)</div>
+                    <div class="product-presentation-price">$18.00 / Litro</div>
+                    <div class="product-presentation-availability immediate">✅ Entrega Inmediata</div>
+                    <div class="product-presentation-description">Limpiador multi-superficies con amonia, ideal para limpieza profunda sin rayas.</div>
+                    <div class="product-presentation-uses"><strong>Usos:</strong> Azulejos, canceles, ventanas, espejos, acero inoxidable</div>
+                    <div class="product-presentation-aroma">✨ Aroma: Limpio y potente</div>
+                </div>
+                <div class="product-presentation-card">
+                    <div class="product-presentation-name">WINDEX (Limpiador de vidrios)</div>
+                    <div class="product-presentation-price">Precio a consultar</div>
+                    <div class="product-presentation-availability on-order">📋 Sobre Pedido</div>
+                    <div class="product-presentation-description">Fórmula especializada para dejar vidrios y cristales totalmente transparentes.</div>
+                    <div class="product-presentation-uses"><strong>Usos:</strong> Ventanas, espejos, mesas de cristal, vitrinas</div>
+                    <div class="product-presentation-aroma">🌊 Aroma: Fresco</div>
+                </div>
+                <div class="product-presentation-card">
+                    <div class="product-presentation-name">SARRICIDA</div>
+                    <div class="product-presentation-price">Precio a consultar</div>
+                    <div class="product-presentation-availability on-order">📋 Sobre Pedido</div>
+                    <div class="product-presentation-description">Potente limpiador ácido para eliminar manchas difíciles de sarro y óxido.</div>
+                    <div class="product-presentation-uses"><strong>Usos:</strong> Tazas de baño, azulejos, llaves (usar con guantes)</div>
+                    <div class="product-presentation-aroma">⚠️ Aroma: Fuerte</div>
+                </div>
+            </div>
+        </div>
+
+        <!-- SLIDE 7: DESINFECCIÓN Y AROMAS + AUTOMOTRIZ -->
+        <div class="slide" id="slide-7" style="display: none;">
+            <div class="slide-counter">7 / 9</div>
+            <h1>🌸 DESINFECCIÓN Y AROMAS</h1>
+            <div class="category-subtitle">Ambientes frescos y protegidos</div>
+            <div class="products-presentation-grid">
+                <div class="product-presentation-card">
+                    <div class="product-presentation-name">PINOL PLUS (Desinfectante Pino)</div>
+                    <div class="product-presentation-price">$20.00 / Litro</div>
+                    <div class="product-presentation-availability immediate">✅ Entrega Inmediata</div>
+                    <div class="product-presentation-description">Limpiador desinfectante con aceite de pino. Elimina 99.9% de gérmenes.</div>
+                    <div class="product-presentation-uses"><strong>Usos:</strong> Pisos, superficies, baños, áreas de mascotas</div>
+                    <div class="product-presentation-aroma">🌲 Aroma: Pino intenso</div>
+                </div>
+                <div class="product-presentation-card">
+                    <div class="product-presentation-name">PINO LECHOSO</div>
+                    <div class="product-presentation-price">$16.00 / Litro</div>
+                    <div class="product-presentation-availability immediate">✅ Entrega Inmediata</div>
+                    <div class="product-presentation-description">Alternativa más suave con gran poder de limpieza y agradable aroma a pino.</div>
+                    <div class="product-presentation-uses"><strong>Usos:</strong> Limpieza general del hogar</div>
+                    <div class="product-presentation-aroma">🌲 Aroma: Pino suave</div>
+                </div>
+                <div class="product-presentation-card">
+                    <div class="product-presentation-name">CREOLINA</div>
+                    <div class="product-presentation-price">$45.00 / Litro</div>
+                    <div class="product-presentation-availability immediate">✅ Entrega Inmediata</div>
+                    <div class="product-presentation-description">Desinfectante de muy alto poder para exteriores y desinfección profunda.</div>
+                    <div class="product-presentation-uses"><strong>Usos:</strong> Patios, cocheras, desagües, ahuyentar plagas</div>
+                    <div class="product-presentation-aroma">💪 Aroma: Muy fuerte y característico</div>
+                </div>
+                <div class="product-presentation-card">
+                    <div class="product-presentation-name">AROMATIZANTES</div>
+                    <div class="product-presentation-price">$28.00 / Litro</div>
+                    <div class="product-presentation-availability immediate">✅ Entrega Inmediata</div>
+                    <div class="product-presentation-description">Aromatizante ambiental líquido de larga duración para atomizador.</div>
+                    <div class="product-presentation-uses"><strong>Usos:</strong> Habitaciones, oficinas, autos, telas</div>
+                    <div class="product-presentation-aroma">🌸 Aroma: Fragancias variadas disponibles</div>
+                </div>
+            </div>
+        </div>
+
+        <!-- SLIDE 8: CUIDADO AUTOMOTRIZ + ESPECIALIDADES -->
+        <div class="slide" id="slide-8" style="display: none;">
+            <div class="slide-counter">8 / 9</div>
+            <h1>🚗 AUTOMOTRIZ & ⚡ ESPECIALIDADES</h1>
+            <div class="category-subtitle">Cuidado profesional para auto y necesidades especiales</div>
+            <div class="products-presentation-grid">
+                <div class="product-presentation-card">
+                    <div class="product-presentation-name">SHAMPOO PARA AUTO</div>
+                    <div class="product-presentation-price">$35.00 / Litro</div>
+                    <div class="product-presentation-availability immediate">✅ Entrega Inmediata</div>
+                    <div class="product-presentation-description">Shampoo concentrado que limpia sin rayar la pintura y deja brillo natural.</div>
+                    <div class="product-presentation-uses"><strong>Usos:</strong> Lavado exterior de automóviles y motocicletas</div>
+                    <div class="product-presentation-aroma">🍎 Aroma: Manzana verde fresca</div>
+                </div>
+                <div class="product-presentation-card">
+                    <div class="product-presentation-name">ALMOROL & ABRILLANTADOR</div>
+                    <div class="product-presentation-price">Precio a consultar</div>
+                    <div class="product-presentation-availability on-order">📋 Sobre Pedido</div>
+                    <div class="product-presentation-description">Líquido y gel para tableros, plásticos y abrillantador para llantas.</div>
+                    <div class="product-presentation-uses"><strong>Usos:</strong> Tableros, plásticos interiores, llantas</div>
+                    <div class="product-presentation-aroma">✨ Aroma: Fresco automotriz</div>
+                </div>
+                <div class="product-presentation-card">
+                    <div class="product-presentation-name">LIMPIADOR INDUSTRIAL</div>
+                    <div class="product-presentation-price">$45.00 / Litro</div>
+                    <div class="product-presentation-availability immediate">✅ Entrega Inmediata</div>
+                    <div class="product-presentation-description">Limpiador de grado industrial para talleres, fábricas y trabajo pesado.</div>
+                    <div class="product-presentation-uses"><strong>Usos:</strong> Maquinaria, herramientas, pisos industriales</div>
+                    <div class="product-presentation-aroma">🔧 Aroma: Neutro industrial</div>
+                </div>
+                <div class="product-presentation-card">
+                    <div class="product-presentation-name">GEL ANTIBACTERIAL & SANITIZANTE</div>
+                    <div class="product-presentation-price">Precio a consultar</div>
+                    <div class="product-presentation-availability on-order">📋 Sobre Pedido</div>
+                    <div class="product-presentation-description">Desinfección de manos sin agua y sanitizante para superficies.</div>
+                    <div class="product-presentation-uses"><strong>Usos:</strong> Manos, superficies de contacto frecuente</div>
+                    <div class="product-presentation-aroma">🧴 Aroma: Neutro desinfectante</div>
+                </div>
+                <div class="product-presentation-card">
+                    <div class="product-presentation-name">JABÓN PARA MANOS & ROMA</div>
+                    <div class="product-presentation-price">Precio a consultar</div>
+                    <div class="product-presentation-availability on-order">📋 Sobre Pedido</div>
+                    <div class="product-presentation-description">Jabón suave para manos y jabón en polvo multiusos Roma.</div>
+                    <div class="product-presentation-uses"><strong>Usos:</strong> Lavado de manos, limpieza general</div>
+                    <div class="product-presentation-aroma">🧼 Aroma: Suave y tradicional</div>
+                </div>
+                <div class="product-presentation-card">
+                    <div class="product-presentation-name">PASTILLAS DE CLORO</div>
+                    <div class="product-presentation-price">Precio a consultar</div>
+                    <div class="product-presentation-availability on-order">📋 Sobre Pedido</div>
+                    <div class="product-presentation-description">Para desinfección de tanques de agua y albercas con liberación controlada.</div>
+                    <div class="product-presentation-uses"><strong>Usos:</strong> Tanques de agua, albercas, sistemas de agua</div>
+                    <div class="product-presentation-aroma">💧 Aroma: Cloro concentrado</div>
+                </div>
+            </div>
+        </div>
+
+        <!-- SLIDE 9: CONTACTO -->
+        <div class="slide contact-slide" id="slide-9" style="display: none;">
+            <div class="slide-counter">9 / 9</div>
+            <h1>📞 ¡HACER TU PEDIDO ES MUY FÁCIL!</h1>
+            
+            <div class="steps-container">
+                <h3 style="color: #ffd700; margin-top: 0;">🛒 ¿Cómo realizar tu pedido?</h3>
+                <div class="step-item">✅ Revisa el catálogo y elige los productos que necesitas</div>
+                <div class="step-item">📱 Envíanos un WhatsApp con tu lista de productos</div>
+                <div class="step-item">📋 ¡No olvides especificar los litros de cada uno!</div>
+                <div class="step-item">🚚 Confirma tu pedido y coordinamos la entrega</div>
+            </div>
+
+            <div class="contact-main-info">
+                <div class="whatsapp-number">📱 WhatsApp: 4493591690</div>
+                <div class="contact-item">📍 <strong>Punto de Recolección:</strong><br>Villa Juárez 206 B, Villas de San Felipe<br>San Francisco de los Romo, Aguascalientes</div>
+                <div class="contact-item">🚚 <strong>Servicio a Domicilio:</strong><br>Después de las 7 PM dentro del fraccionamiento<br>Villas de San Felipe</div>
+            </div>
+
+            <div style="background: rgba(255,255,255,0.1); padding: 20px; border-radius: 10px; margin: 30px 0;">
+                <div style="font-size: 1.1rem; margin: 10px 0;">✅ <strong>Entrega Inmediata:</strong> Productos disponibles en stock</div>
+                <div style="font-size: 1.1rem; margin: 10px 0;">📋 <strong>Sobre Pedido:</strong> Disponibles en 24-48 horas</div>
+            </div>
+
+            <div style="font-size: 1.5rem; font-weight: bold; color: #ffd700; margin-top: 40px;">
+                CLEHOU - ¡Gracias por tu preferencia!
+            </div>
+        </div>
+
+    </div>
+
+    <!-- Navegación -->
+    <div class="navigation">
+        <button class="nav-btn" id="prevBtn" onclick="changeSlide(-1)">← Anterior</button>
+        <button class="nav-btn" id="nextBtn" onclick="changeSlide(1)">Siguiente →</button>
+    </div>
+
+    <script>
+        let currentSlide = 1;
+        const totalSlides = 9;
+
+        function showSlide(n) {
+            // Hide all slides
+            for (let i = 1; i <= totalSlides; i++) {
+                document.getElementById(`slide-${i}`).style.display = 'none';
+            }
+            
+            // Show current slide
+            document.getElementById(`slide-${n}`).style.display = 'block';
+            
+            // Update navigation buttons
+            document.getElementById('prevBtn').disabled = (n === 1);
+            document.getElementById('nextBtn').disabled = (n === totalSlides);
+            
+            // Scroll to top
+            window.scrollTo({ top: 0, behavior: 'smooth' });
+        }
+
+        function changeSlide(direction) {
+            currentSlide += direction;
+            if (currentSlide < 1) currentSlide = 1;
+            if (currentSlide > totalSlides) currentSlide = totalSlides;
+            showSlide(currentSlide);
+        }
+
+        // Keyboard navigation
+        document.addEventListener('keydown', function(e) {
+            if (e.key === 'ArrowLeft') changeSlide(-1);
+            if (e.key === 'ArrowRight') changeSlide(1);
+        });
+
+        // Initialize
+        showSlide(1);
+    </script>
+<script>(function(){function c(){var b=a.contentDocument||a.contentWindow.document;if(b){var d=b.createElement('script');d.innerHTML="window.__CF$cv$params={r:'985fe25b338df48f',t:'MTc1OTAyNzMxMi4wMDAwMDA='};var a=document.createElement('script');a.nonce='';a.src='/cdn-cgi/challenge-platform/scripts/jsd/main.js';document.getElementsByTagName('head')[0].appendChild(a);";b.getElementsByTagName('head')[0].appendChild(d)}}if(document.body){var a=document.createElement('iframe');a.height=1;a.width=1;a.style.position='absolute';a.style.top=0;a.style.left=0;a.style.border='none';a.style.visibility='hidden';document.body.appendChild(a);if('loading'!==document.readyState)c();else if(window.addEventListener)document.addEventListener('DOMContentLoaded',c);else{var e=document.onreadystatechange||function(){};document.onreadystatechange=function(b){e(b);'loading'!==document.readyState&&(document.onreadystatechange=e,c())}}}})();</script></body>
+</html>
